@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tracerag"
+version = "0.1.0"
+description = "Production-oriented RAG with hybrid retrieval, reranking, enforced citations and a faithfulness quality gate"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2",
+    "pydantic-settings>=2",
+    "pyyaml>=6",
+    "pypdf>=4",
+    "langchain-text-splitters>=0.3",
+    "sentence-transformers>=3.0",
+    "transformers>=4.40",  # tokenizer only (no PyTorch needed for counting tokens)
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-cov", "ruff", "reportlab>=4"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = [
+    "unit: fast tests, no network, no real models",
+    "integration: real vector store / workflow wiring, still no paid APIs",
+]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
